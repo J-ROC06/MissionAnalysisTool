@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASTRO-WORKBENCH v2.0 - MISSION CONFIG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Consolas&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#004f54",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-bright": "#3a3939",
+                      "error": "#ffb4ab",
+                      "on-tertiary": "#68000f",
+                      "on-surface-variant": "#becab5",
+                      "outline-variant": "#3f4a39",
+                      "on-primary": "#053900",
+                      "on-primary-fixed-variant": "#0a5300",
+                      "on-primary-fixed": "#022100",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-fixed": "#002022",
+                      "inverse-on-surface": "#313030",
+                      "inverse-primary": "#106e00",
+                      "on-secondary": "#00363a",
+                      "tertiary-fixed": "#ffdad8",
+                      "on-secondary-container": "#006a70",
+                      "outline": "#889481",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-fixed-variant": "#8c1520",
+                      "on-tertiary-container": "#b6353a",
+                      "primary": "#ffffff",
+                      "background": "#131313",
+                      "secondary-fixed-dim": "#00dbe7",
+                      "on-error-container": "#ffdad6",
+                      "secondary": "#ddfcff",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-tint": "#70df55",
+                      "primary-fixed-dim": "#70df55",
+                      "tertiary-fixed-dim": "#ffb3b0",
+                      "on-tertiary-fixed": "#410006",
+                      "on-error": "#690005",
+                      "surface": "#131313",
+                      "on-primary-container": "#127500",
+                      "tertiary-container": "#ffdad8",
+                      "secondary-fixed": "#74f5ff",
+                      "on-background": "#e5e2e1",
+                      "secondary-container": "#00f1fe",
+                      "surface-container": "#201f1f",
+                      "primary-container": "#8bfc6e",
+                      "tertiary": "#ffffff",
+                      "surface-container-highest": "#353534",
+                      "error-container": "#93000a",
+                      "surface-dim": "#131313",
+                      "primary-fixed": "#8bfc6e",
+                      "surface-variant": "#353534"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "panel-padding": "12px",
+                      "stack-lg": "16px",
+                      "stack-md": "8px",
+                      "margin": "16px",
+                      "gutter": "8px",
+                      "stack-sm": "4px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "telemetry-sm": ["Consolas"],
+                      "headline-lg": ["Inter"],
+                      "telemetry-lg": ["Consolas"],
+                      "headline-md": ["Inter"],
+                      "label-caps": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "telemetry-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "telemetry-lg": ["20px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #0E0E0E; color: #e5e2e1; }
+        .glass-panel { background-color: #131313; border: 1px solid #2A2A2A; }
+        .input-field { background-color: #0E0E0E; border: 1px solid #2A2A2A; color: #e5e2e1; }
+        .input-field:focus { border-color: #00f1fe; outline: none; }
+        .btn-primary { background-color: transparent; border: 1px solid #2A2A2A; color: #e5e2e1; }
+        .btn-primary:hover, .btn-primary.active { background-color: #8bfc6e; color: #022100; border-color: #8bfc6e; }
+        .btn-action { background-color: #8bfc6e; color: #022100; font-weight: 700; border: none; }
+        .btn-action:hover { background-color: #70df55; }
+        
+        /* Custom Checkbox */
+        .custom-checkbox { appearance: none; width: 16px; height: 16px; border: 1px solid #2A2A2A; background-color: #0E0E0E; display: inline-block; position: relative; cursor: pointer; }
+        .custom-checkbox:checked { background-color: #8bfc6e; border-color: #8bfc6e; }
+        .custom-checkbox:checked::after { content: ''; position: absolute; left: 4px; top: 1px; width: 5px; height: 10px; border: solid #022100; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    </style>
+</head>
+<body class="font-body-md text-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-neutral-900 font-['Inter'] text-[10px] uppercase font-semibold docked left-0 h-full w-64 border-r border-r border-neutral-800 flat no shadows fixed left-0 top-0 h-full flex flex-col p-4 space-y-4 z-40 hidden md:flex">
+<div class="mb-8 mt-12">
+<h1 class="text-xs font-bold text-lime-400 mb-1">WORKSPACE</h1>
+<p class="text-neutral-500 tracking-wider">SYSTEM: NOMINAL</p>
+</div>
+<button class="w-full py-2 mb-6 border border-lime-400 text-lime-400 hover:bg-lime-400 hover:text-black transition-colors duration-0 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">add</span> NEW MISSION
+        </button>
+<div class="flex-1 space-y-2 flex flex-col">
+<a class="flex items-center gap-3 p-2 text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white transition-colors duration-0" href="#">
+<span class="material-symbols-outlined">analytics</span> Run Registry
+            </a>
+<a class="flex items-center gap-3 p-2 text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white transition-colors duration-0" href="#">
+<span class="material-symbols-outlined">file_export</span> Export Data
+            </a>
+</div>
+<div class="mt-auto space-y-2 border-t border-neutral-800 pt-4">
+<a class="flex items-center gap-3 p-2 text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white transition-colors duration-0" href="#">
+<span class="material-symbols-outlined">list_alt</span> Logs
+            </a>
+<a class="flex items-center gap-3 p-2 text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white transition-colors duration-0" href="#">
+<span class="material-symbols-outlined">query_stats</span> Telemetry
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 relative min-w-0">
+<!-- TopAppBar -->
+<header class="bg-neutral-950 text-lime-400 font-['Inter'] uppercase tracking-tighter text-xs font-bold docked full-width top-0 border-b border-b border-neutral-800 flat no shadows flex justify-between items-center w-full px-4 h-12 z-50 absolute">
+<div class="flex items-center gap-8 h-full">
+<div class="text-sm font-black text-lime-400 tracking-[0.2em] whitespace-nowrap">
+                    ASTRO-WORKBENCH v2.0
+                </div>
+<nav class="hidden md:flex h-full items-end gap-6">
+<a class="text-lime-400 border-b-2 border-lime-400 pb-2 hover:text-lime-300 hover:bg-neutral-900 transition-colors duration-0" href="#">MISSION CONFIG</a>
+<a class="text-neutral-500 pb-2 hover:text-lime-300 hover:bg-neutral-900 transition-colors duration-0" href="#">FLIGHT DYNAMICS</a>
+<a class="text-neutral-500 pb-2 hover:text-lime-300 hover:bg-neutral-900 transition-colors duration-0" href="#">CUSTOM ANALYTICS</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-neutral-400 hover:text-lime-300 hover:bg-neutral-900 p-1 transition-colors duration-0">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-neutral-400 hover:text-lime-300 hover:bg-neutral-900 p-1 transition-colors duration-0">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto pt-16 p-margin bg-surface-container-lowest">
+<div class="max-w-6xl mx-auto flex flex-col h-full space-y-gutter pb-24">
+<!-- Page Title -->
+<div class="mb-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">MISSION INITIALIZATION VECTOR</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Configure initial state vectors, spacecraft parameters, and simulation environment.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter flex-1">
+<!-- Section 1: Coordinate Inputs (Spans 2 columns) -->
+<div class="glass-panel p-panel-padding lg:col-span-2 flex flex-col gap-stack-md">
+<div class="flex justify-between items-center border-b border-surface-container-high pb-2 mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase">ORBITAL STATE VECTORS</h3>
+<!-- Segmented Control -->
+<div class="flex bg-surface-container-lowest border border-surface-container-high">
+<button class="px-4 py-1 font-label-caps text-label-caps bg-primary-container text-on-primary-fixed border-none">KEPLERIAN</button>
+<button class="px-4 py-1 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-high transition-none border-l border-surface-container-high">CARTESIAN</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+<!-- a -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">SEMI-MAJOR AXIS (a)</label>
+<div class="relative">
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="6778.137"/>
+<span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-telemetry-sm text-outline">km</span>
+</div>
+</div>
+<!-- e -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">ECCENTRICITY (e)</label>
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="0.0012"/>
+</div>
+<!-- i -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">INCLINATION (i)</label>
+<div class="relative">
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="51.64"/>
+<span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-telemetry-sm text-outline">deg</span>
+</div>
+</div>
+<!-- RAAN -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">RAAN (Ω)</label>
+<div class="relative">
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="120.5"/>
+<span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-telemetry-sm text-outline">deg</span>
+</div>
+</div>
+<!-- Arg Perigee -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">ARG OF PERIGEE (ω)</label>
+<div class="relative">
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="75.0"/>
+<span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-telemetry-sm text-outline">deg</span>
+</div>
+</div>
+<!-- True Anomaly -->
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">TRUE ANOMALY (ν)</label>
+<div class="relative">
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="0.0"/>
+<span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-telemetry-sm text-outline">deg</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Column -->
+<div class="flex flex-col gap-gutter lg:col-span-1">
+<!-- Section 2: Satellite Params -->
+<div class="glass-panel p-panel-padding flex flex-col gap-stack-md">
+<div class="border-b border-surface-container-high pb-2 mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase">SPACECRAFT PROPERTIES</h3>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">MASS</label>
+<div class="relative">
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="1500.0"/>
+<span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-telemetry-sm text-outline">kg</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">AREA</label>
+<div class="relative">
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="12.5"/>
+<span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-telemetry-sm text-outline">m²</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">DRAG COEFF (Cd)</label>
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="2.2"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">REFLECTIVITY (Cr)</label>
+<input class="input-field w-full font-telemetry-sm text-telemetry-sm p-2 text-right" type="text" value="1.5"/>
+</div>
+</div>
+</div>
+<!-- Section 3: Simulation Limits -->
+<div class="glass-panel p-panel-padding flex flex-col gap-stack-md">
+<div class="border-b border-surface-container-high pb-2 mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase">PROPAGATION LIMITS</h3>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">DURATION</label>
+<div class="flex border border-surface-container-high">
+<input class="input-field flex-1 font-telemetry-sm text-telemetry-sm p-2 text-right border-none bg-transparent" type="text" value="86400"/>
+<select class="bg-surface-container-lowest text-on-surface font-telemetry-sm text-telemetry-sm border-l border-y-0 border-r-0 border-surface-container-high py-2 px-3 focus:ring-0">
+<option value="s">Seconds</option>
+<option value="m">Minutes</option>
+<option value="h">Hours</option>
+<option value="d">Days</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Perturbations (Full Width) -->
+<div class="glass-panel p-panel-padding lg:col-span-3 flex flex-col gap-stack-md">
+<div class="border-b border-surface-container-high pb-2 mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase">ENVIRONMENTAL PERTURBATIONS</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-surface-tint transition-none cursor-pointer">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="font-label-caps text-label-caps text-on-surface">J2 GRAVITY</span>
+</label>
+<label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-surface-tint transition-none cursor-pointer">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="font-label-caps text-label-caps text-on-surface">ATMOSPHERIC DRAG</span>
+</label>
+<label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-surface-tint transition-none cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="font-label-caps text-label-caps text-on-surface">SOLAR RADIATION</span>
+</label>
+<label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-surface-tint transition-none cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="font-label-caps text-label-caps text-on-surface">3RD BODY GRAVITY</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Action Area Fixed at Bottom of Content -->
+<div class="mt-8">
+<button class="btn-action w-full py-4 text-center font-headline-md text-headline-md uppercase tracking-wider flex justify-center items-center gap-2">
+<span class="material-symbols-outlined font-bold">rocket_launch</span>
+                        INITIATE SIMULATION
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

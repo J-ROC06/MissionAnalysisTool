@@ -1,0 +1,5 @@
+.agents/
+.gemini/
+.venv/
+claude-skills/
+kernels/

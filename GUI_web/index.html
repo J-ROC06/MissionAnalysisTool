@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ASTRO-WORKBENCH v3.0</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+    <script type="text/javascript" src="/eel.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Consolas:wght@400&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#becab5",
+                        "outline": "#889481",
+                        "primary-container": "#8bfc6e",
+                        "on-primary-fixed": "#022100",
+                        "secondary-container": "#00f1fe",
+                        "secondary-fixed": "#74f5ff",
+                        "collision": "#FF6B6B"
+                    },
+                    spacing: {
+                        "panel-padding": "12px",
+                        "stack-md": "8px",
+                        "stack-lg": "16px",
+                        "margin": "16px",
+                        "gutter": "8px",
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter", "sans-serif"],
+                        "telemetry-sm": ["Consolas", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "telemetry-lg": ["Consolas", "monospace"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "label-caps": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "telemetry-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "telemetry-lg": ["20px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0E0E0E; color: #e5e2e1; }
+        .glass-panel { background-color: #131313; border: 1px solid #2A2A2A; }
+        .input-field { background-color: #ffffff !important; border: 1px solid #2A2A2A; color: #333333 !important; font-weight: 600; }
+        .input-field.bg-transparent { background-color: transparent !important; color: #e5e2e1 !important; font-weight: normal; }
+        .input-field:focus { border-color: #00f1fe; outline: none; }
+        .btn-action { background-color: #8bfc6e; color: #022100; font-weight: 700; border: none; }
+        .btn-action:hover { background-color: #70df55; }
+        .custom-checkbox { appearance: none; width: 16px; height: 16px; border: 1px solid #2A2A2A; background-color: #0E0E0E; display: inline-block; position: relative; cursor: pointer; }
+        .custom-checkbox:checked { background-color: #8bfc6e; border-color: #8bfc6e; }
+        .custom-checkbox:checked::after { content: ''; position: absolute; left: 4px; top: 1px; width: 5px; height: 10px; border: solid #022100; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        .tab-content { display: none; }
+        .tab-content.active { display: flex; }
+        .tab-btn.active { color: #8bfc6e; border-bottom: 2px solid #8bfc6e; background-color: rgba(23, 23, 23, 0.5); }
+        .tab-btn { color: #737373; border-bottom: 2px solid transparent; }
+        .tab-btn:hover { color: #d9f99d; background-color: rgba(23, 23, 23, 1); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0e0e0e; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; }
+        ::-webkit-scrollbar-thumb:hover { background: #3a3939; }
+        .run-item { padding: 4px 8px; border: 1px solid #2a2a2a; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: 'Consolas'; font-size: 11px; }
+        .run-item:hover { border-color: #8bfc6e; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface h-screen w-screen overflow-hidden flex font-body-md text-body-md">
+    
+    <!-- SideNavBar -->
+    <nav class="fixed left-0 top-0 h-full flex flex-col p-4 space-y-4 bg-neutral-900 text-lime-400 font-['Inter'] text-[10px] uppercase font-semibold w-64 border-r border-neutral-800 z-40">
+        <div class="mb-8">
+            <h2 class="text-xs font-bold text-lime-400 tracking-[0.2em] mb-1">WORKSPACE</h2>
+            <p class="text-[10px] text-lime-400/70">SYSTEM: NOMINAL</p>
+        </div>
+        <button class="w-full py-2 border border-lime-400 text-lime-400 hover:bg-lime-400 hover:text-black mb-6 flex justify-center items-center gap-2">
+            <span class="material-symbols-outlined text-[16px]">add</span> NEW MISSION
+        </button>
+        <div class="text-neutral-400 mb-2 mt-4 font-bold tracking-widest text-xs">RUN REGISTRY</div>
+        <div class="flex-grow space-y-1 overflow-y-auto" id="run-registry-container">
+            <!-- Runs dynamically inserted here -->
+        </div>
+        <div class="mt-auto space-y-2 pt-4 border-t border-neutral-800">
+            <button onclick="exportData()" class="w-full flex items-center justify-center p-2 text-black bg-primary-container font-bold hover:bg-lime-300">
+                <span class="material-symbols-outlined mr-2 text-[18px]">file_export</span> EXPORT RUNS (.TXT)
+            </button>
+            <button onclick="exportPlots()" class="w-full flex items-center justify-center p-2 text-secondary-fixed border border-secondary-fixed hover:bg-secondary-fixed hover:text-black font-bold">
+                <span class="material-symbols-outlined mr-2 text-[18px]">image</span> EXPORT PLOTS (.PNG)
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow flex flex-col ml-64 bg-[#131313] relative z-10">
+        <!-- TopAppBar -->
+        <header class="flex justify-between items-center w-full px-4 h-12 z-50 bg-neutral-950 border-b border-neutral-800 shrink-0">
+            <div class="flex items-center h-full">
+                <span class="text-sm font-black text-lime-400 tracking-[0.2em] mr-8">ASTRO-WORKBENCH v3.0</span>
+                <nav class="flex space-x-2 h-full">
+                    <button class="tab-btn active flex items-center h-full px-4 font-['Inter'] uppercase tracking-tighter text-xs font-bold" onclick="switchTab('tab-config')">MISSION CONFIG</button>
+                    <button class="tab-btn flex items-center h-full px-4 font-['Inter'] uppercase tracking-tighter text-xs font-bold" onclick="switchTab('tab-dynamics')">FLIGHT DYNAMICS</button>
+                    <button class="tab-btn flex items-center h-full px-4 font-['Inter'] uppercase tracking-tighter text-xs font-bold" onclick="switchTab('tab-analytics')">CUSTOM ANALYTICS</button>
+                </nav>
+            </div>
+            <div class="flex space-x-4">
+                <button class="text-lime-400 hover:text-lime-300"><span class="material-symbols-outlined text-[20px]">settings</span></button>
+                <button class="text-lime-400 hover:text-lime-300"><span class="material-symbols-outlined text-[20px]">terminal</span></button>
+            </div>
+        </header>
+
+        <!-- TAB 1: MISSION CONFIG -->
+        <main id="tab-config" style="display: flex;" class="tab-content flex-1 overflow-y-auto pt-8 p-margin bg-surface-container-lowest flex-col">
+            <div class="max-w-6xl mx-auto flex flex-col h-full space-y-gutter pb-24 w-full">
+                <div class="mb-4">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface">MISSION INITIALIZATION VECTOR</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Configure initial state vectors, spacecraft parameters, and simulation environment.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter flex-1">
+                    <div class="glass-panel p-panel-padding lg:col-span-2 flex flex-col gap-stack-md">
+                        <div class="flex justify-between items-center border-b border-surface-container-high pb-2 mb-2">
+                            <h3 class="font-label-caps text-label-caps text-on-surface uppercase">ORBITAL STATE VECTORS</h3>
+                            <div class="flex bg-surface-container-lowest border border-surface-container-high">
+                                <button class="px-4 py-1 font-label-caps text-label-caps bg-primary-container text-on-primary-fixed border-none">KEPLERIAN</button>
+                                <button class="px-4 py-1 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-high border-l border-surface-container-high">CARTESIAN</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+                            <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">SEMI-MAJOR AXIS (a)</label><div class="relative"><input id="input-a" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="7000.0"/><span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-outline">km</span></div></div>
+                            <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">ECCENTRICITY (e)</label><input id="input-e" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="0.001"/></div>
+                            <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">INCLINATION (i)</label><div class="relative"><input id="input-i" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="45.0"/><span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-outline">deg</span></div></div>
+                            <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">RAAN (Ω)</label><div class="relative"><input id="input-raan" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="0.0"/><span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-outline">deg</span></div></div>
+                            <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">ARG OF PERIGEE (ω)</label><div class="relative"><input id="input-argp" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="0.0"/><span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-outline">deg</span></div></div>
+                            <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">TRUE ANOMALY (ν)</label><div class="relative"><input id="input-ta" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="0.0"/><span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-outline">deg</span></div></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-gutter lg:col-span-1">
+                        <div class="glass-panel p-panel-padding flex flex-col gap-stack-md">
+                            <div class="border-b border-surface-container-high pb-2 mb-2"><h3 class="font-label-caps text-label-caps text-on-surface uppercase">SPACECRAFT PROPERTIES</h3></div>
+                            <div class="grid grid-cols-2 gap-gutter">
+                                <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">MASS</label><div class="relative"><input id="input-mass" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="100.0"/><span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-outline">kg</span></div></div>
+                                <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">AREA</label><div class="relative"><input id="input-area" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="1.0"/><span class="absolute left-2 top-1/2 -translate-y-1/2 font-telemetry-sm text-outline">m²</span></div></div>
+                                <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">DRAG COEFF (Cd)</label><input id="input-cd" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="2.2"/></div>
+                                <div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant">REFLECTIVITY (Cr)</label><input id="input-cr" class="input-field w-full font-telemetry-sm p-2 text-right" type="text" value="1.5"/></div>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-panel-padding flex flex-col gap-stack-md">
+                            <div class="border-b border-surface-container-high pb-2 mb-2"><h3 class="font-label-caps text-label-caps text-on-surface uppercase">PROPAGATION LIMITS</h3></div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-label-caps text-label-caps text-on-surface-variant">DURATION</label>
+                                <div class="flex border border-surface-container-high">
+                                    <input id="input-dur-val" class="input-field flex-1 font-telemetry-sm p-2 text-right border-none bg-transparent" type="text" value="1.0"/>
+                                    <select id="input-dur-unit" class="bg-surface-container-lowest text-on-surface font-telemetry-sm border-l border-y-0 border-r-0 border-surface-container-high py-2 px-3 focus:ring-0">
+                                        <option value="Seconds">Seconds</option>
+                                        <option value="Minutes">Minutes</option>
+                                        <option value="Hours">Hours</option>
+                                        <option value="Days" selected>Days</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-1 mt-1">
+                                <label class="font-label-caps text-label-caps text-on-surface-variant">MISSION NAME (OPTIONAL)</label>
+                                <input id="input-mission-name" class="input-field w-full font-telemetry-sm p-2 text-left" type="text" placeholder="Auto-generated if blank"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-panel-padding lg:col-span-3 flex flex-col gap-stack-md">
+                        <div class="border-b border-surface-container-high pb-2 mb-2"><h3 class="font-label-caps text-label-caps text-on-surface uppercase">ENVIRONMENTAL PERTURBATIONS</h3></div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+                            <label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-[#70df55] cursor-pointer"><input id="chk-j2" class="custom-checkbox" type="checkbox"/><span class="font-label-caps text-label-caps text-on-surface">J2 GRAVITY</span></label>
+                            <label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-[#70df55] cursor-pointer"><input id="chk-drag" class="custom-checkbox" type="checkbox"/><span class="font-label-caps text-label-caps text-on-surface">ATMOSPHERIC DRAG</span></label>
+                            <label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-[#70df55] cursor-pointer"><input id="chk-srp" class="custom-checkbox" type="checkbox"/><span class="font-label-caps text-label-caps text-on-surface">SOLAR RADIATION</span></label>
+                            <label class="flex items-center gap-3 p-2 border border-surface-container-high hover:border-[#70df55] cursor-pointer"><input id="chk-3rd" class="custom-checkbox" type="checkbox"/><span class="font-label-caps text-label-caps text-on-surface">3RD BODY GRAVITY</span></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <button id="btn-initiate" onclick="initiateSimulation()" class="btn-action w-full py-4 text-center font-headline-md text-headline-md uppercase tracking-wider flex justify-center items-center gap-2">
+                        <span class="material-symbols-outlined font-bold">rocket_launch</span> <span id="btn-initiate-text">INITIATE SIMULATION</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB 2: FLIGHT DYNAMICS -->
+        <main id="tab-dynamics" style="display: none;" class="tab-content flex-grow p-gutter flex gap-gutter overflow-hidden h-[calc(100vh-48px)]">
+            <section id="pane-3d" style="width: 33.33%; flex-shrink: 0;" class="bg-surface border border-surface-container-high flex flex-col relative overflow-hidden">
+                <header class="h-10 border-b border-surface-container-high flex justify-between items-center px-3 bg-surface-container-low shrink-0">
+                    <h3 class="font-label-caps text-label-caps text-on-surface-variant">3D ORBITAL TRACK</h3>
+                    <input type="checkbox" id="chk-export-3d" class="custom-checkbox" checked title="Include in Export">
+                </header>
+                <div class="flex-grow relative bg-[#131313] overflow-hidden flex items-center justify-center">
+                    <div id="plot-3d" class="w-full h-full"></div>
+                </div>
+            </section>
+            
+            <!-- Resizer -->
+            <div id="resizer" class="w-2 cursor-col-resize bg-surface-container-low hover:bg-secondary-fixed shrink-0 z-20 flex items-center justify-center rounded transition-colors group">
+                <div class="h-8 w-0.5 bg-surface-container-high group-hover:bg-black"></div>
+            </div>
+
+            <section id="pane-2d" class="flex-1 bg-surface border border-surface-container-high flex flex-col relative overflow-hidden">
+                <header class="h-10 border-b border-surface-container-high flex justify-between items-center px-3 bg-surface-container-low shrink-0">
+                    <h3 class="font-label-caps text-label-caps text-on-surface-variant">2D GROUND TRACK</h3>
+                    <input type="checkbox" id="chk-export-2d" class="custom-checkbox" checked title="Include in Export">
+                </header>
+                <div class="flex-grow relative bg-[#131313] overflow-hidden flex items-center justify-center">
+                    <div id="plot-2d" class="w-full h-full"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 3: CUSTOM ANALYTICS -->
+        <main id="tab-analytics" style="display: none;" class="tab-content flex-grow flex-col overflow-hidden h-[calc(100vh-48px)] bg-surface-container-lowest">
+            <div class="bg-surface border-b border-surface-container-high px-margin py-stack-md flex items-center justify-between z-10 shrink-0">
+                <div class="flex items-center space-x-stack-lg">
+                    <div class="flex flex-col">
+                        <label class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mb-1 uppercase tracking-widest">X-AXIS DATA</label>
+                        <select id="sel-x" class="bg-surface-container-lowest border border-surface-container-high text-on-surface font-telemetry-sm focus:border-secondary-fixed focus:ring-0 rounded-none w-48 py-1 px-2 uppercase">
+                            <option value="Time (s)">Time (s)</option>
+                            <option value="Altitude (km)">Altitude (km)</option>
+                            <option value="Radius Vector Mag (km)">Radius Vector Mag (km)</option>
+                            <option value="Velocity Mag (km/s)">Velocity Mag (km/s)</option>
+                            <option value="Latitude (deg)">Latitude (deg)</option>
+                            <option value="Longitude (deg)">Longitude (deg)</option>
+                            <option value="True Anomaly (deg)">True Anomaly (deg)</option>
+                            <option value="Eccentricity">Eccentricity</option>
+                            <option value="Inclination (deg)">Inclination (deg)</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mb-1 uppercase tracking-widest">Y-AXIS DATA</label>
+                        <select id="sel-y" class="bg-surface-container-lowest border border-surface-container-high text-on-surface font-telemetry-sm focus:border-secondary-fixed focus:ring-0 rounded-none w-48 py-1 px-2 uppercase">
+                            <option value="Time (s)">Time (s)</option>
+                            <option value="Altitude (km)" selected>Altitude (km)</option>
+                            <option value="Radius Vector Mag (km)">Radius Vector Mag (km)</option>
+                            <option value="Velocity Mag (km/s)">Velocity Mag (km/s)</option>
+                            <option value="Latitude (deg)">Latitude (deg)</option>
+                            <option value="Longitude (deg)">Longitude (deg)</option>
+                            <option value="True Anomaly (deg)">True Anomaly (deg)</option>
+                            <option value="Eccentricity">Eccentricity</option>
+                            <option value="Inclination (deg)">Inclination (deg)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-gutter">
+                    <button onclick="clearAnalytics()" class="border border-surface-container-high text-on-surface px-4 h-8 font-label-caps hover:bg-surface-container-high flex items-center space-x-1">
+                        <span class="material-symbols-outlined text-[16px]">delete</span><span>CLEAR DASHBOARD</span>
+                    </button>
+                    <button onclick="addOverlayPlot()" class="border border-secondary-fixed text-secondary-fixed px-4 h-8 font-label-caps hover:bg-secondary-fixed hover:text-black flex items-center space-x-1">
+                        <span class="material-symbols-outlined text-[16px]">add_chart</span><span>ADD OVERLAY PLOT</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-margin">
+                <div id="analytics-gallery" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-margin">
+                    <!-- Dynamic Plots here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Split Pane Logic
+        const resizer = document.getElementById('resizer');
+        const leftPane = document.getElementById('pane-3d');
+        const rightPane = document.getElementById('pane-2d');
+        const dynamicsContainer = document.getElementById('tab-dynamics');
+        let isResizing = false;
+
+        resizer.addEventListener('mousedown', (e) => {
+            isResizing = true;
+            document.body.style.cursor = 'col-resize';
+            leftPane.style.pointerEvents = 'none';
+            rightPane.style.pointerEvents = 'none';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            const containerRect = dynamicsContainer.getBoundingClientRect();
+            // Account for the padding (8px) on the container
+            let newWidth = e.clientX - containerRect.left - 8;
+            
+            // Constrain between 10% and 90%
+            if (newWidth < containerRect.width * 0.1) newWidth = containerRect.width * 0.1;
+            if (newWidth > containerRect.width * 0.9) newWidth = containerRect.width * 0.9;
+            
+            leftPane.style.width = newWidth + 'px';
+            
+            // Use requestAnimationFrame to debounce Plotly resizes
+            if (!window.resizeDebounce) {
+                window.resizeDebounce = requestAnimationFrame(() => {
+                    Plotly.Plots.resize(document.getElementById('plot-3d'));
+                    Plotly.Plots.resize(document.getElementById('plot-2d'));
+                    window.resizeDebounce = null;
+                });
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isResizing) {
+                isResizing = false;
+                document.body.style.cursor = '';
+                leftPane.style.pointerEvents = '';
+                rightPane.style.pointerEvents = '';
+                
+                Plotly.Plots.resize(document.getElementById('plot-3d'));
+                Plotly.Plots.resize(document.getElementById('plot-2d'));
+            }
+        });
+
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'flex';
+            event.currentTarget.classList.add('active');
+            
+            // Force Plotly resize if switching to a tab with plots
+            if (tabId === 'tab-dynamics') {
+                setTimeout(() => {
+                    Plotly.Plots.resize(document.getElementById('plot-3d'));
+                    Plotly.Plots.resize(document.getElementById('plot-2d'));
+                }, 50);
+            }
+        }
+
+        eel.expose(enableInitiateBtn);
+        function enableInitiateBtn(errorMsg) {
+            const btn = document.getElementById("btn-initiate");
+            const btnText = document.getElementById("btn-initiate-text");
+            btn.disabled = false;
+            btnText.innerText = "INITIATE SIMULATION";
+            if (errorMsg) {
+                alert("Simulation Failed: " + errorMsg);
+            }
+        }
+
+        // Bridge to Python
+        function initiateSimulation() {
+            const btn = document.getElementById("btn-initiate");
+            const btnText = document.getElementById("btn-initiate-text");
+            btn.disabled = true;
+            btnText.innerText = "CALCULATING...";
+            
+            const params = {
+                mission_name: document.getElementById("input-mission-name").value,
+                a: parseFloat(document.getElementById("input-a").value),
+                e: parseFloat(document.getElementById("input-e").value),
+                i: parseFloat(document.getElementById("input-i").value),
+                raan: parseFloat(document.getElementById("input-raan").value),
+                arg_p: parseFloat(document.getElementById("input-argp").value),
+                ta: parseFloat(document.getElementById("input-ta").value),
+                mass: parseFloat(document.getElementById("input-mass").value),
+                area: parseFloat(document.getElementById("input-area").value),
+                cd: parseFloat(document.getElementById("input-cd").value),
+                cr: parseFloat(document.getElementById("input-cr").value),
+                dur_val: parseFloat(document.getElementById("input-dur-val").value),
+                dur_unit: document.getElementById("input-dur-unit").value,
+                use_j2: document.getElementById("chk-j2").checked,
+                use_drag: document.getElementById("chk-drag").checked,
+                use_srp: document.getElementById("chk-srp").checked,
+                use_third_body: document.getElementById("chk-3rd").checked,
+            };
+
+            eel.initiate_simulation(params)();
+        }
+
+        eel.expose(updateRunRegistry);
+        function updateRunRegistry(runs) {
+            const container = document.getElementById("run-registry-container");
+            container.innerHTML = "";
+            runs.forEach(run => {
+                const item = document.createElement("label");
+                item.className = "run-item";
+                item.innerHTML = `<input type="checkbox" class="custom-checkbox" onchange="toggleRun('${run.id}', this.checked)" ${run.checked ? 'checked' : ''}/> <span>${run.name} | ${run.timestamp.split(' ')[1]}</span>`;
+                container.appendChild(item);
+            });
+        }
+
+        function toggleRun(run_id, is_checked) {
+            eel.toggle_run(run_id, is_checked)();
+        }
+
+        eel.expose(updatePlots);
+        function updatePlots(plot3dData, plot2dData) {
+            if (plot3dData) {
+                Plotly.newPlot('plot-3d', plot3dData.data, plot3dData.layout, {displayModeBar: false, responsive: true});
+            } else {
+                document.getElementById('plot-3d').innerHTML = "";
+            }
+            if (plot2dData) {
+                Plotly.newPlot('plot-2d', plot2dData.data, plot2dData.layout, {displayModeBar: false, responsive: true});
+            } else {
+                document.getElementById('plot-2d').innerHTML = "";
+            }
+        }
+
+        function addOverlayPlot() {
+            const selX = document.getElementById("sel-x").value;
+            const selY = document.getElementById("sel-y").value;
+            eel.add_overlay_plot(selX, selY)();
+        }
+
+        eel.expose(renderAnalyticsPlots);
+        function renderAnalyticsPlots(plots) {
+            const gallery = document.getElementById("analytics-gallery");
+            gallery.innerHTML = "";
+            plots.forEach((plot, i) => {
+                const card = document.createElement("div");
+                card.className = "bg-surface border border-surface-container-high p-panel-padding flex flex-col h-80 relative group";
+                const divId = "analytics-plot-" + i;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-telemetry-lg text-telemetry-lg text-on-surface uppercase leading-none">${plot.title}</h3>
+                            <div class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1">AXIS_X: ${plot.x_label} | AXIS_Y: ${plot.y_label}</div>
+                        </div>
+                        <input type="checkbox" class="custom-checkbox chk-export-analytics" checked title="Include in Export">
+                    </div>
+                    <div class="flex-1 bg-[#131313] border border-surface-container-high relative overflow-hidden flex items-center justify-center">
+                        <div id="${divId}" class="w-full h-full"></div>
+                    </div>
+                `;
+                gallery.appendChild(card);
+                
+                requestAnimationFrame(() => {
+                    Plotly.newPlot(divId, plot.data, plot.layout, {displayModeBar: false, responsive: true});
+                });
+            });
+        }
+
+        function clearAnalytics() {
+            eel.clear_analytics()();
+        }
+
+        function exportData() {
+            eel.export_txt()();
+        }
+
+        async function exportPlots() {
+            const plotsToExport = {};
+            try {
+                // 3D plot
+                const plot3d = document.getElementById('plot-3d');
+                const chk3d = document.getElementById('chk-export-3d');
+                if (chk3d && chk3d.checked && plot3d.data && plot3d.data.length > 0) {
+                    plotsToExport['3D_Orbital_Track'] = await Plotly.toImage(plot3d, {format: 'png', width: 1200, height: 800});
+                }
+                
+                // 2D plot
+                const plot2d = document.getElementById('plot-2d');
+                const chk2d = document.getElementById('chk-export-2d');
+                if (chk2d && chk2d.checked && plot2d.data && plot2d.data.length > 0) {
+                    plotsToExport['2D_Ground_Track'] = await Plotly.toImage(plot2d, {format: 'png', width: 1200, height: 800});
+                }
+                
+                // Analytics plots
+                const gallery = document.getElementById('analytics-gallery');
+                const plotDivs = gallery.querySelectorAll('div[id^="analytics-plot-"]');
+                for (let i = 0; i < plotDivs.length; i++) {
+                    const div = plotDivs[i];
+                    const headerDiv = div.parentElement.previousElementSibling;
+                    const chk = headerDiv ? headerDiv.querySelector('.chk-export-analytics') : null;
+                    if (chk && chk.checked && div.data && div.data.length > 0) {
+                        const titleEl = headerDiv.querySelector('h3');
+                        const title = titleEl ? titleEl.innerText : ('Analytics_' + i);
+                        plotsToExport[title] = await Plotly.toImage(div, {format: 'png', width: 1200, height: 800});
+                    }
+                }
+                
+                if (Object.keys(plotsToExport).length > 0) {
+                    eel.export_plots(plotsToExport)();
+                } else {
+                    alert("No plots selected or generated to export.");
+                }
+            } catch (err) {
+                console.error("Export Plots Error:", err);
+                alert("Failed to export plots.");
+            }
+        }
+    </script>
+</body>
+</html>

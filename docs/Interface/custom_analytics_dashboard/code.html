@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASTRO-WORKBENCH v2.0 - CUSTOM ANALYTICS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=Consolas&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#004f54",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-bright": "#3a3939",
+                      "error": "#ffb4ab",
+                      "on-tertiary": "#68000f",
+                      "on-surface-variant": "#becab5",
+                      "outline-variant": "#3f4a39",
+                      "on-primary": "#053900",
+                      "on-primary-fixed-variant": "#0a5300",
+                      "on-primary-fixed": "#022100",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-fixed": "#002022",
+                      "inverse-on-surface": "#313030",
+                      "inverse-primary": "#106e00",
+                      "on-secondary": "#00363a",
+                      "tertiary-fixed": "#ffdad8",
+                      "on-secondary-container": "#006a70",
+                      "outline": "#889481",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-fixed-variant": "#8c1520",
+                      "on-tertiary-container": "#b6353a",
+                      "primary": "#ffffff",
+                      "background": "#131313",
+                      "secondary-fixed-dim": "#00dbe7",
+                      "on-error-container": "#ffdad6",
+                      "secondary": "#ddfcff",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-tint": "#70df55",
+                      "primary-fixed-dim": "#70df55",
+                      "tertiary-fixed-dim": "#ffb3b0",
+                      "on-tertiary-fixed": "#410006",
+                      "on-error": "#690005",
+                      "surface": "#131313",
+                      "on-primary-container": "#127500",
+                      "tertiary-container": "#ffdad8",
+                      "secondary-fixed": "#74f5ff",
+                      "on-background": "#e5e2e1",
+                      "secondary-container": "#00f1fe",
+                      "surface-container": "#201f1f",
+                      "primary-container": "#8bfc6e",
+                      "tertiary": "#ffffff",
+                      "surface-container-highest": "#353534",
+                      "error-container": "#93000a",
+                      "surface-dim": "#131313",
+                      "primary-fixed": "#8bfc6e",
+                      "surface-variant": "#353534"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "panel-padding": "12px",
+                      "stack-lg": "16px",
+                      "stack-md": "8px",
+                      "margin": "16px",
+                      "gutter": "8px",
+                      "stack-sm": "4px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "telemetry-sm": ["Consolas", "monospace"],
+                      "headline-lg": ["Inter"],
+                      "telemetry-lg": ["Consolas", "monospace"],
+                      "headline-md": ["Inter"],
+                      "label-caps": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "telemetry-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                      "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "telemetry-lg": ["20px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom scrollbar for gallery */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e0e0e; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a3939; 
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen overflow-hidden flex flex-col font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="bg-neutral-950 text-lime-400 font-['Inter'] uppercase tracking-tighter text-xs font-bold docked full-width top-0 border-b border-b border-neutral-800 flat no shadows instant state transition flex justify-between items-center w-full px-4 h-12 z-50 fixed">
+<div class="text-sm font-black text-lime-400 tracking-[0.2em] flex items-center">
+            ASTRO-WORKBENCH v2.0
+        </div>
+<nav class="flex space-x-6 h-full items-end">
+<a class="text-neutral-500 pb-2 hover:text-lime-300 hover:bg-neutral-900 px-2 transition-none" href="#">MISSION CONFIG</a>
+<a class="text-neutral-500 pb-2 hover:text-lime-300 hover:bg-neutral-900 px-2 transition-none" href="#">FLIGHT DYNAMICS</a>
+<a class="text-lime-400 border-b-2 border-lime-400 pb-2 hover:text-lime-300 hover:bg-neutral-900 px-2 transition-none" href="#">CUSTOM ANALYTICS</a>
+</nav>
+<div class="flex space-x-4">
+<button class="hover:text-lime-300 transition-none"><span class="material-symbols-outlined text-[18px]">settings</span></button>
+<button class="hover:text-lime-300 transition-none"><span class="material-symbols-outlined text-[18px]">terminal</span></button>
+</div>
+</header>
+<div class="flex flex-1 pt-12 h-screen">
+<!-- SideNavBar -->
+<aside class="bg-neutral-900 text-lime-400 font-['Inter'] text-[10px] uppercase font-semibold docked left-0 h-full w-64 border-r border-r border-neutral-800 flat no shadows static visual feedback no animation fixed left-0 top-12 flex flex-col p-4 space-y-4 z-40">
+<div class="mb-6 mt-2">
+<h2 class="text-xs font-bold text-lime-400 tracking-wider">WORKSPACE</h2>
+<div class="text-neutral-400 mt-1">SYSTEM: NOMINAL</div>
+</div>
+<button class="w-full bg-lime-400 text-black py-2 mb-6 hover:bg-lime-300 border-none transition-none flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>NEW MISSION</span>
+</button>
+<nav class="flex-1 flex flex-col">
+<a class="text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white p-2 flex items-center space-x-3 transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span>Run Registry</span>
+</a>
+<a class="text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white p-2 flex items-center space-x-3 transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">file_export</span>
+<span>Export Data</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-neutral-800 pt-4 flex flex-col">
+<a class="text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white p-2 flex items-center space-x-3 transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">list_alt</span>
+<span>Logs</span>
+</a>
+<a class="text-neutral-400 border border-neutral-800 mb-1 hover:border-lime-400 hover:text-white p-2 flex items-center space-x-3 transition-none" href="#">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span>Telemetry</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col bg-surface-container-lowest overflow-hidden">
+<!-- Tool Header -->
+<div class="bg-surface border-b border-surface-container-high px-margin py-stack-md flex items-center justify-between z-10 shrink-0">
+<div class="flex items-center space-x-stack-lg">
+<div class="flex flex-col">
+<label class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mb-1 uppercase tracking-widest">X-AXIS DATA</label>
+<select class="bg-surface-container-lowest border border-surface-container-high text-on-surface font-telemetry-sm text-telemetry-sm focus:border-secondary-fixed focus:ring-0 rounded-none w-48 h-8 px-2 uppercase appearance-none">
+<option>TIME (T-PLUS)</option>
+<option>ALTITUDE (MSL)</option>
+<option>VELOCITY (MACH)</option>
+<option>DYNAMIC PRESSURE</option>
+</select>
+</div>
+<div class="flex flex-col">
+<label class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mb-1 uppercase tracking-widest">Y-AXIS DATA</label>
+<select class="bg-surface-container-lowest border border-surface-container-high text-on-surface font-telemetry-sm text-telemetry-sm focus:border-secondary-fixed focus:ring-0 rounded-none w-48 h-8 px-2 uppercase appearance-none">
+<option>ALTITUDE (MSL)</option>
+<option>PITCH ANGLE</option>
+<option>CHAMBER PRESSURE</option>
+<option>TEMPERATURE (EXT)</option>
+</select>
+</div>
+</div>
+<div class="flex items-center space-x-gutter">
+<button class="border border-surface-container-high text-on-surface px-4 h-8 font-label-caps text-label-caps hover:bg-surface-container-high transition-none flex items-center space-x-1">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>CLEAR DASHBOARD</span>
+</button>
+<button class="border border-secondary-fixed text-secondary-fixed px-4 h-8 font-label-caps text-label-caps hover:bg-secondary-fixed hover:text-black transition-none flex items-center space-x-1">
+<span class="material-symbols-outlined text-[16px]">add_chart</span>
+<span>ADD OVERLAY PLOT</span>
+</button>
+</div>
+</div>
+<!-- Gallery Area -->
+<div class="flex-1 overflow-y-auto p-margin">
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-margin">
+<!-- Chart Card 1 -->
+<div class="bg-surface border border-surface-container-high p-panel-padding flex flex-col h-80 relative group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-telemetry-lg text-telemetry-lg text-on-surface uppercase leading-none">ALTITUDE VS TIME</h3>
+<div class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1">AXIS_X: SEC | AXIS_Y: KM</div>
+</div>
+<label class="flex items-center cursor-pointer">
+<input class="appearance-none w-4 h-4 border border-surface-container-high bg-surface-container-lowest checked:bg-primary-fixed checked:border-primary-fixed focus:ring-0 focus:outline-none transition-none relative before:content-[''] before:absolute before:inset-0 before:bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwb2x5bGluZSBwb2ludHM9IjIwIDYgOSAxNyA0IDEyIj48L3BvbHlsaW5lPjwvc3ZnPg==')] before:bg-no-repeat before:bg-center before:bg-[length:12px] before:hidden checked:before:block" type="checkbox"/>
+</label>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-surface-container-high relative overflow-hidden">
+<!-- Mock Grid Lines -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(42,42,42,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(42,42,42,0.3)_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+<!-- Mock Data Line -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,95 20,80 40,40 60,10 80,5 100,0" stroke="#74f5ff" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline>
+</svg>
+<!-- Axis Labels -->
+<div class="absolute bottom-1 left-2 font-telemetry-sm text-[10px] text-surface-container-high">0</div>
+<div class="absolute bottom-1 right-2 font-telemetry-sm text-[10px] text-surface-container-high">T+600</div>
+<div class="absolute top-2 left-2 font-telemetry-sm text-[10px] text-surface-container-high">400</div>
+</div>
+</div>
+<!-- Chart Card 2 -->
+<div class="bg-surface border border-surface-container-high p-panel-padding flex flex-col h-80 relative group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-telemetry-lg text-telemetry-lg text-on-surface uppercase leading-none">VELOCITY VS TIME</h3>
+<div class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1">AXIS_X: SEC | AXIS_Y: MACH</div>
+</div>
+<label class="flex items-center cursor-pointer">
+<input class="appearance-none w-4 h-4 border border-surface-container-high bg-surface-container-lowest checked:bg-primary-fixed checked:border-primary-fixed focus:ring-0 focus:outline-none transition-none relative before:content-[''] before:absolute before:inset-0 before:bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwb2x5bGluZSBwb2ludHM9IjIwIDYgOSAxNyA0IDEyIj48L3BvbHlsaW5lPjwvc3ZnPg==')] before:bg-no-repeat before:bg-center before:bg-[length:12px] before:hidden checked:before:block" type="checkbox"/>
+</label>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-surface-container-high relative overflow-hidden">
+<div class="absolute inset-0 bg-[linear-gradient(rgba(42,42,42,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(42,42,42,0.3)_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,95 10,90 30,50 50,20 70,10 90,5 100,5" stroke="#8bfc6e" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline>
+</svg>
+</div>
+</div>
+<!-- Chart Card 3 -->
+<div class="bg-surface border border-surface-container-high p-panel-padding flex flex-col h-80 relative group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-telemetry-lg text-telemetry-lg text-on-surface uppercase leading-none">DYN PRESSURE VS TIME</h3>
+<div class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1">AXIS_X: SEC | AXIS_Y: KPA</div>
+</div>
+<label class="flex items-center cursor-pointer">
+<input checked="" class="appearance-none w-4 h-4 border border-surface-container-high bg-surface-container-lowest checked:bg-primary-fixed checked:border-primary-fixed focus:ring-0 focus:outline-none transition-none relative before:content-[''] before:absolute before:inset-0 before:bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwb2x5bGluZSBwb2ludHM9IjIwIDYgOSAxNyA0IDEyIj48L3BvbHlsaW5lPjwvc3ZnPg==')] before:bg-no-repeat before:bg-center before:bg-[length:12px] before:hidden checked:before:block" type="checkbox"/>
+</label>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-surface-container-high relative overflow-hidden">
+<div class="absolute inset-0 bg-[linear-gradient(rgba(42,42,42,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(42,42,42,0.3)_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,95 Q30,90 40,20 T80,95 T100,98" fill="none" stroke="#ffb4ab" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
